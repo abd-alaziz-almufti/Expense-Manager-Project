@@ -1,64 +1,60 @@
-<<<<<<< HEAD
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <picture>
+    <source media="(max-width: 767px)" srcset="docs/cover-phone.webp 2x">
+    <img src="docs/cover.webp" width="844" alt="AI expense manager: asks OpenAI for budget advice, and checks the answer before using it. Stacks of coins on a receipt, held between two curly braces.">
+  </picture>
 </p>
 
-## About Laravel
+# AI expense manager
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+A personal budget app with income, expenses and a budget per category. It asks OpenAI for two things: a report to read, and a better way to split the budget. The interface is in Arabic and English.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**[Open the live demo](https://expense-manager-project-production.up.railway.app/user/login)** or **[read the case study](https://abdalaziz-almufti.is-a.dev/work/ai-expense-manager)**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+<img src="docs/dashboard.webp" width="844" alt="The dashboard: total income, this month's expenses, the remaining balance, a chart of expenses by category, and buttons for AI advice and the AI budget.">
 
-## Learning Laravel
+## What it does
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Income, expenses and budgets.** Every expense belongs to a category with a monthly budget. The dashboard shows the month's totals and a chart by category, and warns when a category goes over its budget.
+- **AI advice.** A short report in Arabic about the month, with three ways to save.
+- **AI budget.** A new split of the same total. Current and suggested amounts stand side by side, and nothing changes until the user applies a plan.
+- **Private by user.** Expenses, income sources, categories, budgets and charts are filtered by the signed-in user.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## How it treats the AI answer
 
-## Laravel Sponsors
+A model's answer is input like any other, so the app checks it first. The code is in [`AiExpenseAdvisor.php`](app/Services/AiExpenseAdvisor.php).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Little goes out.** The model receives category names and totals. It never receives single transactions or who the user is.
+- **Strict coming in.** The budget is requested as JSON only. The app removes any Markdown around it, parses it, and turns every amount into a number. Whatever does not parse is logged and thrown away.
+- **Ready for bad days.** Rate limits and other errors are caught, logged and shown as a clear message. A month without expenses never reaches the provider for a report.
 
-### Premium Partners
+## Built with
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Laravel 12, Filament 4, MySQL, Tailwind CSS and the OpenAI API through [`openai-php/laravel`](https://github.com/openai-php/laravel). It runs on Railway.
 
-## Contributing
+## Run it locally
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+You need PHP 8.2 or newer, Composer, Node.js and a MySQL database.
 
-## Code of Conduct
+```bash
+git clone https://github.com/abd-alaziz-almufti/Expense-Manager-Project.git
+cd Expense-Manager-Project
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Open `.env`, set `APP_ENV=local`, `APP_DEBUG=true` and `APP_URL=http://localhost:8000`, then fill in the `DB_*` values and your `OPENAI_API_KEY`. After that:
 
-## Security Vulnerabilities
+```bash
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+The app is at `http://localhost:8000/user`, where you can register an account. Everything except the two AI buttons works without an OpenAI key.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-=======
-# Expense-Manager-Project
-The project is a web application for managing personal expenses, allowing users to specify their monthly income and its sources, as well as their spending methods. Additionally, the application incorporates artificial intelligence that analyzes expenses and provides an improvement plan.
->>>>>>> 8fa5104c8ebfbbf085f3faaec704925556b3c534
+[MIT](LICENSE). Built by [Abdalaziz Almufti](https://abdalaziz-almufti.is-a.dev/), Laravel backend developer.
