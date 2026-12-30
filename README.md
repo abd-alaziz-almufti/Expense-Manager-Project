@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 767px)" srcset="docs/cover-phone.webp 2x">
-    <img src="docs/cover.webp" width="844" alt="AI expense manager: asks OpenAI for budget advice, and checks the answer before using it. Stacks of coins on a receipt, held between two curly braces.">
+    <img src="docs/cover.webp" width="844" alt="AI expense manager: asks OpenAI for budget advice, and checks the answer before using it. A phone with the month's spending by category among crumpled receipts, and an apricot note with the budget written as JSON, every amount ticked.">
   </picture>
 </p>
 
@@ -11,7 +11,10 @@ A personal budget app with income, expenses and a budget per category. It asks O
 
 **[Open the live demo](https://expense-manager-project-production.up.railway.app/user/login)** or **[read the case study](https://abdalaziz-almufti.is-a.dev/work/ai-expense-manager)**.
 
-<img src="docs/dashboard.webp" width="844" alt="The dashboard: total income, this month's expenses, the remaining balance, a chart of expenses by category, and buttons for AI advice and the AI budget.">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/categories-dark.webp">
+  <img src="docs/categories.webp" width="844" alt="The categories page: seven categories, each with its budget, this month's spending and what remains. Groceries and eating out went over their budgets.">
+</picture>
 
 ## What it does
 
@@ -19,6 +22,13 @@ A personal budget app with income, expenses and a budget per category. It asks O
 - **AI advice.** A short report in Arabic about the month, with three ways to save.
 - **AI budget.** A new split of the same total. Current and suggested amounts stand side by side, and nothing changes until the user applies a plan.
 - **Private by user.** Expenses, income sources, categories, budgets and charts are filtered by the signed-in user.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ai-budget-dark.webp">
+  <img src="docs/ai-budget.webp" width="844" alt="The AI budget window: every category with its current amount, the suggested amount and the difference, and a button that applies the plan.">
+</picture>
+
+<sub>Both screens show demo data.</sub>
 
 ## How it treats the AI answer
 
